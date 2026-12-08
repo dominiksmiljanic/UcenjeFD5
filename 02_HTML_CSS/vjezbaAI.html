@@ -1,0 +1,121 @@
+```html
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primjeri HTML5 oznaka</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Primjeri HTML5 oznaka</h1>
+        <p>Učenje osnovnih HTML elemenata kroz praktične primjere.</p>
+    </header>
+
+    <nav>
+        <a href="#tekst">Tekst</a> |
+        <a href="#slike">Slike</a> |
+        <a href="#liste">Liste</a> |
+        <a href="#linkovi">Linkovi</a> |
+        <a href="#obrasci">Obrasci</a>
+    </nav>
+
+    <main>
+
+        <section id="tekst">
+            <h2>1. Primjeri tekstualnih oznaka</h2>
+
+            <h3>Naslovi i paragrafi</h3>
+
+            <p>HTML služi za izradu strukture web stranice.</p>
+
+            <p>
+                Ovo je <strong>važan tekst</strong>,
+                a ovo je <em>naglašeni tekst</em>.
+            </p>
+
+            <hr>
+
+            <p>Ovo je primjer korištenja oznake za novi red.<br>
+            Tekst se nastavlja u novom redu.</p>
+        </section>
+
+        <section id="slike">
+            <h2>2. Primjer slike</h2>
+
+            <img src="slika.jpg"
+                 alt="Primjer slike na web stranici"
+                 width="300">
+        </section>
+
+        <section id="liste">
+            <h2>3. Primjeri lista</h2>
+
+            <h3>Neuređena lista</h3>
+
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+
+            <h3>Uređena lista</h3>
+
+            <ol>
+                <li>Otvoriti VS Code</li>
+                <li>Napraviti HTML dokument</li>
+                <li>Napisati HTML kod</li>
+            </ol>
+        </section>
+
+        <section id="linkovi">
+            <h2>4. Primjeri poveznica</h2>
+
+            <p>
+                Posjetite
+                <a href="https://www.w3.org/">W3C web stranicu</a>.
+            </p>
+
+            <p>
+                <a href="https://www.google.com/" target="_blank">
+                    Otvori Google u novoj kartici
+                </a>
+            </p>
+        </section>
+
+        <section id="obrasci">
+            <h2>5. Primjer HTML obrasca</h2>
+
+            <form action="#" method="get">
+
+                <label for="ime">Ime:</label>
+                <input type="text" id="ime" name="ime" required>
+
+                <br><br>
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+
+                <br><br>
+
+                <label for="poruka">Poruka:</label>
+                <textarea id="poruka" name="poruka" rows="4" cols="30"></textarea>
+
+                <br><br>
+
+                <button type="submit">Pošalji</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Primjeri HTML5 oznaka</p>
+    </footer>
+
+</body>
+</html>
+```
