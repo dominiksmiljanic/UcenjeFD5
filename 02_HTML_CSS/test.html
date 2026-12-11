@@ -1,0 +1,223 @@
+```html
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominus AI | Future of Business</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080811;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 10%;
+            border-bottom: 1px solid #222233;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #a78bfa;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            max-width: 800px;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #a78bfa;
+        }
+
+        .hero p {
+            color: #9999aa;
+            font-size: 18px;
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .button {
+            padding: 15px 35px;
+            background: #8b5cf6;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 0 25px #8b5cf644;
+        }
+
+        .button:hover {
+            transform: translateY(-5px);
+            background: #a78bfa;
+            box-shadow: 0 0 40px #8b5cf688;
+        }
+
+        .services {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .services > p {
+            color: #9999aa;
+            margin-bottom: 50px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #11111f;
+            border: 1px solid #292940;
+            padding: 35px;
+            border-radius: 18px;
+            width: 300px;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #8b5cf6;
+            box-shadow: 0 0 30px #8b5cf622;
+        }
+
+        .card .icon {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #9999aa;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #222233;
+            color: #666677;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .services h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">DOMINUS AI.</div>
+
+        <nav>
+            <a href="#home">Početna</a>
+            <a href="#services">Usluge</a>
+            <a href="#about">O nama</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>
+            Business meets <span>Artificial Intelligence.</span>
+        </h1>
+
+        <p>
+            Transformiramo poslovanje kroz inteligentnu automatizaciju.
+            Manje manualnog rada, više vremena za ono što je stvarno važno.
+        </p>
+
+        <a href="#services" class="button">Otkrij naše usluge →</a>
+    </section>
+
+    <section class="services" id="services">
+        <h2>Naše mogućnosti</h2>
+
+        <p>Inteligentna rješenja za moderni poslovni svijet.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">⚡</div>
+                <h3>Automatizacija</h3>
+                <p>
+                    Automatiziramo ponavljajuće zadatke i
+                    optimiziramo poslovne procese.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🧠</div>
+                <h3>AI Analiza</h3>
+                <p>
+                    Analiziramo podatke
