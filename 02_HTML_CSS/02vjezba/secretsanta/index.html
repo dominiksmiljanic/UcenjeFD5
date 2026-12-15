@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Santa | Christmas Magic</title>
+    <link rel="stylesheet" href="stil.css">
+
+
+</head>
+
+<body>
+
+    <div id="snow-container"></div>
+
+    <div class="container">
+
+        <header>
+            <div class="badge">✦ CHRISTMAS EDITION ✦</div>
+
+            <h1>Secret <span>Santa</span></h1>
+
+            <p>
+                Najljepši dio Božića je darivanje.
+                Okupi ekipu, dodaj imena i neka čarolija počne! 🎄
+            </p>
+        </header>
+
+        <main class="main-grid">
+
+            <!-- PARTICIPANTS -->
+
+            <section class="card">
+
+                <div class="card-title">
+                    <div class="icon">👥</div>
+                    <div>
+                        <h2>Sudionici</h2>
+                        <p class="subtitle">Tko sudjeluje u darivanju?</p>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="nameInput" placeholder="Upiši ime sudionika..." maxlength="30">
+
+                    <button class="add-btn" id="addBtn">
+                        + Dodaj
+                    </button>
+                </div>
+
+                <div class="participant-header">
+                    <span>Popis sudionika</span>
+                    <span class="count" id="participantCount">0</span>
+                </div>
+
+                <div class="participants" id="participantsList">
+                    <p class="empty-state">
+                        🎁 Još nema sudionika. Dodaj prvo ime!
+                    </p>
+                </div>
+
+                <button class="draw-btn" id="drawBtn" disabled>
+                    🎅 Izvuci Secret Santa
+                </button>
+
+                <div class="notice">
+                    ✨ Svaki sudionik dobiva jednu osobu za darivanje.
+                    Nitko ne može izvući samoga sebe!
+                </div>
+
+            </section>
+
+            <!-- RESULTS -->
+
+            <section class="card results-card">
+
+                <div class="card-title">
+                    <div class="icon">🎁</div>
+                    <div>
+                        <h2>Božićno izvlačenje</h2>
+                        <p class="subtitle">Otkrij kome kupuješ poklon</p>
+                    </div>
+                </div>
+
+                <p class="results-intro">
+                    Klikni na gumb uz svoje ime kako bi otkrio
+                    kome trebaš pripremiti božićni poklon.
+                </p>
+
+                <div id="results">
+
+                    <div class="placeholder">
+                        <div class="big-icon">🎄</div>
+                        <p>
+                            Izvlačenje još nije započelo.<br>
+                            Tvoja božićna tajna čeka!
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="result-actions" id="resultActions">
+
+                    <button class="secondary-btn" id="revealAllBtn">
+                        👀 Otkrij sve
+                    </button>
+
+                    <button class="secondary-btn" id="resetBtn">
+                        🔄 Novo izvlačenje
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            MADE WITH ❤️ AND CHRISTMAS MAGIC
+        </footer>
+
+    </div>
+
+    <script>
+
+        // -------------------------------
+        // 1. VARIABLES
+        // -------------------------------
+
+        const nameInput = document.getElementById("nameInput");
+        const addBtn = document.getElementById("addBtn");
+        const drawBtn = document.getElementById("drawBtn");
+
+        const participantsList =
+            document.getElementById("participantsList");
+
+        const participantCount =
+            document.getElementById("participantCount");
+
+        const results = document.getElementById("results");
+
+        const resultActions =
+            document.getElementById("resultActions");
+
+        const revealAllBtn =
+            document.getElementById("revealAllBtn");
+
+        const resetBtn =
+            document.getElementById("resetBtn");
+
+        let participants = [];
+        let assignments = [];
+
+
+        // -------------------------------
+        // 2. ADD PARTICIPANT
+        // -------------------------------
+
+        function addParticipant() {
+
+            const name = nameInput.value.trim();
+
+            if (name === "") {
+                alert("Molimo upiši ime sudionika!");
+                return;
+            }
+
+            const alreadyExists = participants.some(
+                participant =>
+                    participant.toLowerCase() === name.toLowerCase()
+            );
+
+            if (alreadyExists) {
+                alert("Ovo ime već postoji na popisu!");
+                return;
+            }
+
+            participants.push(name);
+
+            nameInput.value = "";
+
+            renderParticipants();
+
+            nameInput.focus();
+
+            // Reset results when participants change
+            assignments = [];
+
+            results.innerHTML = `
+                <div class="placeholder">
+                    <div class="big-icon">🎄</div>
+                    <p>
+                        Popis sudionika je promijenjen.<br>
+                        Pokreni novo izvlačenje!
+                    </p>
+                </div>
+            `;
+
+            resultActions.classList.remove("show");
+        }
+
+
+        // -------------------------------
+        // 3. REMOVE PARTICIPANT
+        // -------------------------------
+
+        function removeParticipant(index) {
+
+            participants.splice(index, 1);
+
+            assignments = [];
+
+            renderParticipants();
+
+            results.innerHTML = `
+                <div class="placeholder">
+                    <div class="big-icon">🎁</div>
+                    <p>
+                        Sudionici su promijenjeni.<br>
+                        Pokreni novo izvlačenje!
+                    </p>
+                </div>
+            `;
+
+            resultActions.classList.remove("show");
+        }
+
+
+        // -------------------------------
+        // 4. DISPLAY PARTICIPANTS
+        // -------------------------------
+
+        function renderParticipants() {
+
+            participantsList.innerHTML = "";
+
+            participantCount.textContent = participants.length;
+
+            drawBtn.disabled = participants.length < 2;
+
+            if (participants.length === 0) {
+
+                participantsList.innerHTML = `
+                    <p class="empty-state">
+                        🎁 Još nema sudionika. Dodaj prvo ime!
+                    </p>
+                `;
+
+                return;
+            }
+
+            participants.forEach((name, index) => {
+
+                const participant = document.createElement("div");
+
+                participant.className = "participant";
+
+                participant.innerHTML = `
+                    <span class="person-icon">👤</span>
+                    <span>${escapeHTML(name)}</span>
+                    <button class="remove-btn"
+                        aria-label="Ukloni ${escapeHTML(name)}"
+                        title="Ukloni sudionika">
+                        ×
+                    </button>
+                `;
+
+                participant.querySelector(".remove-btn")
+                    .addEventListener("click", () => {
+                        removeParticipant(index);
+                    });
+
+                participantsList.appendChild(participant);
+
+            });
+        }
+
+
+        // -------------------------------
+        // 5. SECRET SANTA DRAW
+        // -------------------------------
+
+        function drawSecretSanta() {
+
+            if (participants.length < 2) {
+                alert("Potrebna su najmanje 2 sudionika!");
+                return;
+            }
+
+            // Copy participants
+            let shuffled = [...participants];
+
+            // Sattolo shuffle:
+            // Creates a random cycle with no person in their own position.
+            for (let i = shuffled.length - 1; i > 0; i--) {
+
+                const j = Math.floor(Math.random() * i);
+
+                const temp = shuffled[i];
+
+                shuffled[i] = shuffled[j];
+
+                shuffled[j] = temp;
+            }
+
+            assignments = [];
+
+            // Each person gives a gift to the next person in the cycle
+            for (let i = 0; i < participants.length; i++) {
+
+                const giver = participants[i];
+
+                const recipient = shuffled[i];
+
+                assignments.push({
+                    giver: giver,
+                    recipient: recipient
+                });
+            }
+
+            renderResults();
+
+        }
+
+
+        // -------------------------------
+        // 6. DISPLAY RESULTS
+        // -------------------------------
+
+        function renderResults() {
+
+            results.innerHTML = "";
+
+            assignments.forEach((assignment, index) => {
+
+                const resultItem = document.createElement("div");
+
+                resultItem.className = "result-item";
+
+                resultItem.innerHTML = `
+                    <div class="result-top">
+
+                        <div class="giver">
+                            <div class="gift-icon">🎁</div>
+                            <span>${escapeHTML(assignment.giver)}</span>
+                        </div>
+
+                        <button class="reveal-btn">
+                            Otkrij 🎄
+                        </button>
+
+                    </div>
+
+                    <div class="recipient">
+
+                        <small>TI DARUJEŠ</small>
+
+                        <strong>
+                            ${escapeHTML(assignment.recipient)}
+                        </strong>
+
+                    </div>
+                `;
+
+                const revealBtn =
+                    resultItem.querySelector(".reveal-btn");
+
+                const recipient =
+                    resultItem.querySelector(".recipient");
+
+                revealBtn.addEventListener("click", () => {
+
+                    recipient.classList.toggle("show");
+
+                    if (recipient.classList.contains("show")) {
+
+                        revealBtn.textContent = "Sakrij";
+
+                    } else {
+
+                        revealBtn.textContent = "Otkrij 🎄";
+
+                    }
+
+                });
+
+                results.appendChild(resultItem);
+
+            });
+
+            resultActions.classList.add("show");
+
+        }
+
+
+        // -------------------------------
+        // 7. REVEAL ALL
+        // -------------------------------
+
+        function revealAll() {
+
+            const recipientElements =
+                document.querySelectorAll(".recipient");
+
+            const revealButtons =
+                document.querySelectorAll(".reveal-btn");
+
+            recipientElements.forEach((recipient, index) => {
+
+                recipient.classList.add("show");
+
+                revealButtons[index].textContent = "Sakrij";
+
+            });
+
+        }
+
+
+        // -------------------------------
+        // 8. RESET DRAW
+        // -------------------------------
+
+        function resetDraw() {
+
+            assignments = [];
+
+            results.innerHTML = `
+                <div class="placeholder">
+                    <div class="big-icon">🎄</div>
+                    <p>
+                        Izvlačenje još nije započelo.<br>
+                        Tvoja božićna tajna čeka!
+                    </p>
+                </div>
+            `;
+
+            resultActions.classList.remove("show");
+
+        }
+
+
+        // -------------------------------
+        // 9. HTML SECURITY HELPER
+        // -------------------------------
+
+        function escapeHTML(text) {
+
+            return text.replace(/[&<>"']/g, function (character) {
+
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                };
+
+                return entities[character];
+
+            });
+
+        }
+
+
+        // -------------------------------
+        // 10. SNOW ANIMATION
+        // -------------------------------
+
+        function createSnow() {
+
+            const snowContainer =
+                document.getElementById("snow-container");
+
+            for (let i = 0; i < 35; i++) {
+
+                const snow = document.createElement("div");
+
+                snow.className = "snow";
+
+                snow.textContent = "❄";
+
+                snow.style.left = Math.random() * 100 + "vw";
+
+                snow.style.fontSize =
+                    Math.random() * 12 + 8 + "px";
+
+                snow.style.animationDuration =
+                    Math.random() * 10 + 8 + "s";
+
+                snow.style.animationDelay =
+                    Math.random() * 10 + "s";
+
+                snowContainer.appendChild(snow);
+
+            }
+
+        }
+
+
+        // -------------------------------
+        // 11. EVENT LISTENERS
+        // -------------------------------
+
+        addBtn.addEventListener("click", addParticipant);
+
+        nameInput.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter") {
+                addParticipant();
+            }
+
+        });
+
+        drawBtn.addEventListener("click", drawSecretSanta);
+
+        revealAllBtn.addEventListener("click", revealAll);
+
+        resetBtn.addEventListener("click", resetDraw);
+
+
+        // -------------------------------
+        // 12. INITIALIZE WEBSITE
+        // -------------------------------
+
+        renderParticipants();
+
+        createSnow();
+
+    </script>
+
+</body>
+
+</html>
