@@ -1,0 +1,144 @@
+
+       body {
+            background-color: #f1f4f8;
+            color: #0b1c25;
+            font-family: Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        h1 {
+            color: white;
+            font-size: 55px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            color: #610f7a;
+            font-size: 27px;
+            text-align: center;
+        }
+
+        h3 {
+            color: #610f7a;
+            font-size: 21px;
+        }
+
+        p {
+            text-align: justify;
+        }
+
+        a {
+            color: #610f7a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: #b546e0;
+            text-decoration: underline;
+        }
+
+        .zaglavlje {
+            background-color: #174c80;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .zaglavlje p {
+            color: #dceaf7;
+            text-align: center;
+        }
+
+        .navigacija {
+            background-color: #ffffff;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .navigacija a {
+            margin: 0 20px;
+        }
+
+        .sadrzaj {
+            width: 85%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .kartica {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px #00000012;
+        }
+
+        .usluge {
+            display: flex;
+            gap: 20px;
+        }
+
+        .usluga {
+            background-color: #e8f0f8;
+            padding: 20px;
+            flex: 1;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .usluga:hover {
+            background-color: #d4e5f5;
+            transform: translateY(-5px);
+        }
+
+        .free{
+            background-color: #e1ebac;
+            border-radius: 25px;
+            margin-top: 40px;
+            margin-bottom: 30px;
+        
+        }
+
+        .gumb {
+            display: inline-block;
+            background-color: #508cbd;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .gumb:hover {
+            background-color: #597fb1;
+            color: white;
+        }
+
+        .podnozje {
+            background-color: #174c80;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 650px) {
+
+            .usluge {
+                flex-direction: column;
+            }
+
+            .navigacija a {
+                display: inline-block;
+                margin: 5px 10px;
+            }
+
+            .sadrzaj {
+                width: 90%;
+            }
+
+        }
+
+    
