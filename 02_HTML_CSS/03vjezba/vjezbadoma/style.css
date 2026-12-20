@@ -10,20 +10,20 @@
 
         h1 {
             color: rgb(255, 0, 0);
-            font-size: 55px;
+            font-size: 70px;
             text-align: center;
             letter-spacing: 2px;
         }
 
         h2 {
             color: #610f7a;
-            font-size: 27px;
+            font-size: 30px;
             text-align: center;
         }
 
         h3 {
             color: #610f7a;
-            font-size: 21px;
+            font-size: 30px;
         }
 
         p {
@@ -95,17 +95,19 @@
         }
         .free{
             display: flex;
-            gap: 20px;
+            gap: 15px;
         }
 
         .free{
+            padding: 12px 25px;
+            text-align: end;
             background-color: #b8c2df;
-            border-radius: 25px;
-            border-bottom: 15px;
-            margin-top: 40px;
-            margin-bottom: 30px;
+            border-radius: 20px;
+            margin-top: 50px;
+            margin-bottom: 25px;
             flex: 1;
             transition: 0.3s;
+           
         
         }
         .free:hover{
@@ -130,7 +132,7 @@
         }
 
         .podnozje {
-            background-color: #ffffff;
+            background-color: #4f8dd3;
             color: white;
             text-align: center;
             padding: 25px;
