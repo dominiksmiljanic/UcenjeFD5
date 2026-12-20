@@ -1,6 +1,6 @@
 
        body {
-            background-color: #f1f4f8;
+            background-color: #db901e;
             color: #0b1c25;
             font-family: Arial, sans-serif;
             font-size: 17px;
@@ -9,7 +9,7 @@
         }
 
         h1 {
-            color: white;
+            color: rgb(255, 0, 0);
             font-size: 55px;
             text-align: center;
             letter-spacing: 2px;
@@ -93,10 +93,15 @@
             background-color: #d4e5f5;
             transform: translateY(-5px);
         }
+        .free{
+            display: flex;
+            gap: 20px;
+        }
 
         .free{
             background-color: #b8c2df;
             border-radius: 25px;
+            border-bottom: 15px;
             margin-top: 40px;
             margin-bottom: 30px;
             flex: 1;
@@ -125,7 +130,7 @@
         }
 
         .podnozje {
-            background-color: #174c80;
+            background-color: #ffffff;
             color: white;
             text-align: center;
             padding: 25px;
