@@ -100,7 +100,7 @@
 
         .free{
             padding: 12px 25px;
-            text-align: end;
+            text-align: center;
             background-color: #b8c2df;
             border-radius: 20px;
             margin-top: 50px;
@@ -132,8 +132,8 @@
         }
 
         .podnozje {
-            background-color: #4f8dd3;
-            color: white;
+            background-color: #90b3db;
+            color: rgb(0, 0, 0);
             text-align: center;
             padding: 25px;
             margin-top: 50px;
@@ -153,7 +153,7 @@
             .sadrzaj {
                 width: 90%;
             }
-
+          
         }
 
     
