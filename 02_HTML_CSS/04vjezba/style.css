@@ -1,0 +1,77 @@
+body{
+    background-color: antiquewhite;
+}
+
+.desno{
+    float: left;
+}
+
+.clear{
+    clear: both;
+}
+
+#izbornik{
+    display: flex;
+    list-style-type: none;
+    gap: 20px;
+    
+}
+
+#izbornik > li{
+    /* border: 1px solid rgb(18, 39, 224); */
+    padding: 25px;
+}
+
+#izbornik > li > a{
+    text-decoration: none;
+    color: black;
+    font-family: sans-serif;
+    padding-bottom: 10px;
+    
+}
+
+#izbornik >li > a:hover{
+    border-bottom: 4px solid orange;
+}
+
+
+/* AI PRIMJER FLOAT */
+
+body {
+    font-family: Arial;
+    padding: 20px;
+}
+
+.sadrzaj {
+    width: 600px;
+}
+
+.kutija {
+    width: 120px;
+    height: 120px;
+    background-color: lightblue;
+    float: left;
+    margin-right: 15px;
+    text-align: center;
+    line-height: 120px;
+    font-weight: bold;
+} 
+
+
+/* AI PRIMJER FLEX */
+
+.flex-raspored {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.usluga {
+    background-color: white;
+    padding: 20px;
+    width: 200px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid gray;
+}
