@@ -1,0 +1,48 @@
+body {
+    font-family: Arial;
+    margin: 0;
+    background-color: #eeeeee;
+}
+
+header {
+    background-color: darkred;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+nav {
+    background-color: darkgreen;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.grid-raspored {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 30px;
+}
+
+.bozicna-kartica {
+    background-color: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    border: 2px solid darkgreen;
+}
+
+footer {
+    background-color: darkred;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
